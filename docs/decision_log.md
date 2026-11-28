@@ -97,7 +97,22 @@ Reason: The table does not update itself.
 Method: Read (using parse.py) and calculated the numbers in pandas, from `PUBLIC_DISPATCHIS_20261124.zip`\
 Result: `max_rrp`, `min_rrp`, `avg_rrp`, `rrp_intervals_above_300`, `rrp_intervals_above_5000`, `rrp_intervals_below_0`, `max_total_demand` all matched the mart.
 ## 6. Automation
-40. run time is at 8:01AM everyday.\
+40. run time is at 8:01AM every day.\
 Reason: newest NEMWEB files should already be published by then.
 41. Timezone `Australia/Brisbane`\
 Reason: Use Brisbane because Brisbane is UTC+10 year-round (no DST like Sydney)
+42. WIF over a JSON key\
+Reason: No key means there is nothing to leak.
+43. Scheduled runs only work from `main`\
+Solve: add run on push, and only on `automation` branch.
+44. A service account for the pipeline\
+Reason: The pipeline runs as its own identity. Its access can then be limited and it is clear in logs what the pipeline did.
+45. Least-privilege roles
+    - BigQuery Job User on the project: needed to run any query, load or delete
+    - BigQuery Data Editor on `raw`, `staging`, and `marts` only: enough to write data and replace views and tables, with no access to anything else in the project.
+    - No Owner or Admin role, and no dataset creation. The grants are saved in `sql/grant.sql`
+46. Project ID passed via `env:` as `GCP_project`\
+Reason: `.env` is gitignored and does not exist on the runner. Setting `GCP_project` at job level means config.py works unchanged in both places, because `load_dotenv()` does nothing when there is no file.
+47. The provider only accepts this repo\
+Reason: An attribute condition on the provider means only workflows from `aemo-electricity-pipeline` can use the pool. Without it, any Github repo could try.
+
