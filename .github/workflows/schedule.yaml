@@ -1,4 +1,4 @@
-name: download NEMWEB files and push to BigQuery
+name: download, push, and transform NEMWEB files to BigQuery
 on: 
   schedule:
     - cron: '1 8 * * *'
@@ -35,5 +35,8 @@ jobs:
         workload_identity_provider: ${{ vars.PROVIDER_RESOURCE_NAME }}
         service_account: ${{ vars.SERVICE_ACCOUNT_EMAIL }}
 
-    - name: connection check
-      run: python src/connection_check.py 
+    - name: load data to BigQuery
+      run: python src/main.py
+
+    - name: transform
+      run: python src/transform.py

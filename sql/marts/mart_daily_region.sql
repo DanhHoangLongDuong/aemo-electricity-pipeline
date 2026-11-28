@@ -23,18 +23,17 @@ CREATE OR REPLACE TABLE `aemo-pipeline.marts.mart_daily_region` AS (
     GROUP BY MARKET_DAY, REGIONID
   )
 
-  SELECT COALESCE(marts_price.MARKET_DAY, marts_region_sum.MARKET_DAY) AS MARKET_DAY,
-         COALESCE(marts_price.REGIONID, marts_region_sum.REGIONID) AS REGIONID,
-         marts_price.avg_rrp,
-         marts_price.min_rrp,
-         marts_price.max_rrp,
-         marts_price.rrp_intervals_above_300,
-         marts_price.rrp_intervals_above_5000,
-         marts_price.rrp_intervals_below_0,
-         marts_region_sum.max_total_demand
-  FROM marts_price
-  FULL OUTER JOIN marts_region_sum
-  ON marts_price.MARKET_DAY = marts_region_sum.MARKET_DAY
-  AND marts_price.REGIONID = marts_region_sum.REGIONID
-  ORDER BY MARKET_DAY ASC
+  SELECT COALESCE(mart_price.MARKET_DAY, mart_region_sum.MARKET_DAY) AS MARKET_DAY,
+         COALESCE(mart_price.REGIONID, mart_region_sum.REGIONID) AS REGIONID,
+         mart_price.avg_rrp,
+         mart_price.min_rrp,
+         mart_price.max_rrp,
+         mart_price.rrp_intervals_above_300,
+         mart_price.rrp_intervals_above_5000,
+         mart_price.rrp_intervals_below_0,
+         mart_region_sum.max_total_demand
+  FROM mart_price
+  FULL OUTER JOIN mart_region_sum
+  ON mart_price.MARKET_DAY = mart_region_sum.MARKET_DAY
+  AND mart_price.REGIONID = mart_region_sum.REGIONID
 );
