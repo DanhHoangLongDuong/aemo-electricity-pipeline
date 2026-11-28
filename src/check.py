@@ -16,14 +16,15 @@ logging.basicConfig(
 client = bigquery.Client(project=PROJECT_ID)
 
 freshness = f"""
-    SELECT MARKET_DAY
-    FROM `{PROJECT_ID}.marts.mart_daily_region`
-    QUALIFY ROW_NUMBER() OVER(ORDER BY MARKET_DAY DESC) = 1;
+    SELECT MAX(MARKET_DAY) AS newest_market_day
+    FROM `{PROJECT_ID}.marts.mart_daily_region`;
 """
 
 completeness = f"""
-    SELECT MARKET_DAY, COUNT(REGIONID) AS region_count
+    SELECT MARKET_DAY AS newest_market_day, 
+    COUNT(REGIONID) AS region_count
     FROM `{PROJECT_ID}.marts.mart_daily_region`
+    GROUP BY MARKET_DAY
     QUALIFY ROW_NUMBER() OVER(ORDER BY MARKET_DAY DESC) = 1;
 """
 
