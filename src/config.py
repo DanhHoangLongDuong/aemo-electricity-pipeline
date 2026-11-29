@@ -24,3 +24,4 @@ DAY_BACK = 365
 
 TOP_FOLDER = Path(__file__).resolve().parent.parent
 DATA_FOLDER = TOP_FOLDER / "data" / "raw"
+SQL_FOLDER = TOP_FOLDER / "sql"
