@@ -40,3 +40,6 @@ jobs:
 
     - name: transform
       run: python src/transform.py
+
+    - name: check
+      run: python src/check.py
