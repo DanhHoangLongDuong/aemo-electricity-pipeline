@@ -114,5 +114,12 @@ Reason: The pipeline runs as its own identity. Its access can then be limited an
 46. Project ID passed via `env:` as `GCP_project`\
 Reason: `.env` is gitignored and does not exist on the runner. Setting `GCP_project` at job level means config.py works unchanged in both places, because `load_dotenv()` does nothing when there is no file.
 47. The provider only accepts this repo\
-Reason: An attribute condition on the provider means only workflows from `aemo-electricity-pipeline` can use the pool. Without it, any Github repo could try.
-
+Reason: An attribute condition on the provider means only workflows from `aemo-electricity-pipeline` can use the pool. Without it, any GitHub repo could try.
+48. SQL queries in staging and marts run every time\
+Reason: staging views and the mart are rebuilt on every run so the mart includes the new day, and the views in BigQuery always match the repo.
+49. SQL queries that check data stay in check.py.
+50. Three checks
+    - freshness: check if the latest date in the mart table is actual latest date.
+    - completeness: check if the latest date in the mart table has exactly 5 regions.
+    - duplicates: check if the mart table has any duplicate rows.
+51. Collect failures and report them at the end then exit 1.
