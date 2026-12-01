@@ -123,3 +123,12 @@ Reason: staging views and the mart are rebuilt on every run so the mart includes
     - completeness: check if the latest date in the mart table has exactly 5 regions.
     - duplicates: check if the mart table has any duplicate rows.
 51. Collect failures and report them at the end then exit 1.
+## 7. Data Quality
+52. Use staging tables instead or raw\
+Reason: staging tables already have `MARKET_DAY` column, easier to filter.
+53. 10 Mar exception and its exact count\
+Reason: 10 Mar is an exception because it has 1335 rows instead of normal 1440 rows.
+54. Missing whole days deliberately left out\
+Reason: Missing days already sort out by `main.py`. `main.py` re-tries them and if they can not find then `main.py` raises error.
+55. Drop mart duplicates check\
+Reason: Change it to staging duplicates check
