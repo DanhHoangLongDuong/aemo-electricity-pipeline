@@ -1,6 +1,6 @@
 import sys
 import logging
-from config import PROJECT_ID, MARKET_TZ, DAY_LAG
+from config import PROJECT_ID, MARKET_TZ, DAY_LAG, EXCEPTION_DATE, EXCEPTION_ROWS_COUNT, NORMAL_ROWS_COUNT
 from google.cloud import bigquery
 from datetime import datetime, timedelta
 
@@ -35,12 +35,46 @@ no_duplicates = f"""
     HAVING count > 1;
 """
 
+def rows_check_query(table):
+    rows = f"""
+        SELECT MARKET_DAY, COUNT(*) as rows_count
+        FROM `{PROJECT_ID}.staging.{table}`
+        GROUP BY MARKET_DAY
+    """
+    rows_df = client.query_and_wait(rows).to_dataframe()
+    return rows_df
+
+
+def rows_check(table):
+    rows_check_var = rows_check_query(table)
+    
+    rows_check_var["expected_rows"] = rows_check_var["MARKET_DAY"].apply(lambda x: EXCEPTION_ROWS_COUNT if x == EXCEPTION_DATE else NORMAL_ROWS_COUNT)
+    
+    rows_count, expected_rows = rows_check_var.iloc[:, 1], rows_check_var.iloc[:, 2]
+    wrong_dates = rows_check_var[rows_count != expected_rows]["MARKET_DAY"].tolist()
+    return wrong_dates
+    
+    
 freshness_rows = client.query_and_wait(freshness).to_dataframe()
 completeness_rows = client.query_and_wait(completeness).to_dataframe()
 no_duplicates_rows = client.query_and_wait(no_duplicates).to_dataframe()
+rows_check_price = rows_check("stg_price")
+rows_check_region_sum = rows_check("stg_region_sum")
 
 
 failed = []
+if not rows_check_price:
+    logger.info("rows_check_price test passed")
+else:
+    logger.error(f"dates: {rows_check_price} do not have expected number of rows")
+    failed.append(f"rows_check_price")
+
+if not rows_check_region_sum:
+    logger.info("rows_check_region_sum test passed")
+else:
+    logger.error(f"dates: {rows_check_region_sum} do not have expected number of rows")
+    failed.append(f"rows_check_region_sum")
+
 if freshness_rows.iloc[0, 0] == datetime.now(MARKET_TZ).date() - timedelta(days=DAY_LAG):
     logger.info("freshness test passed")
 else:
