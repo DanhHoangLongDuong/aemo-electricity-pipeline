@@ -123,3 +123,22 @@ Reason: staging views and the mart are rebuilt on every run so the mart includes
     - completeness: check if the latest date in the mart table has exactly 5 regions.
     - duplicates: check if the mart table has any duplicate rows.
 51. Collect failures and report them at the end then exit 1.
+## 7. Data Quality
+52. Use staging tables instead of raw\
+Reason: staging tables already have `MARKET_DAY` column, easier to filter.
+53. 10 Mar exception and its exact count\
+Reason: 10 Mar is an exception because it has 1335 rows instead of normal 1440 rows.
+54. Missing whole days deliberately left out\
+Reason: Missing days already sort out by `main.py`. `main.py` re-tries them and if they can not find then `main.py` raises error.
+55. Drop mart duplicates check\
+Reason: Change it to staging duplicates check, the mart is unique by construction (day + region).
+56. `PARTITIONS` instead of `TABLE_STORAGE`\
+Reason: `TABLE_STORAGE` need permission in project-level, `PARTITIONS` only need dataset-level
+57. `staging` left out\
+Reason: views store nothing
+58. `BigQuery Resource Viewer` is granted to the service account on the project to read all jobs
+59. billed bytes, not processed (10mb minimum per query)
+60. "this month" = the UTC month
+61. Only warn at 90%, never fail
+62. `storage.py` runs after `check.py`\
+Reason: it is skipped when a check fails

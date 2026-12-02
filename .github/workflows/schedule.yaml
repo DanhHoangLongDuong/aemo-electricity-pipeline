@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
   push:
     branches:
-      - automation
+      - data-quality
 
 jobs:
   build:
@@ -43,3 +43,6 @@ jobs:
 
     - name: check
       run: python src/check.py
+
+    - name: usage
+      run: python src/storage.py
