@@ -21,6 +21,10 @@ PAUSE = 3
 
 DAY_LAG = 2
 DAY_BACK = 365
+B_TO_GB = 1073741824
+STORAGE_LIMIT = 2.5
+QUERIES_LIMIT = 250
+WARNING_PERCENT = 90
 
 TOP_FOLDER = Path(__file__).resolve().parent.parent
 DATA_FOLDER = TOP_FOLDER / "data" / "raw"
