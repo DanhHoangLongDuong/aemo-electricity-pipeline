@@ -142,3 +142,6 @@ Reason: views store nothing
 61. Only warn at 90%, never fail
 62. `storage.py` runs after `check.py`\
 Reason: it is skipped when a check fails
+## 8. Looker Studio dashboard
+63. Responsive styles\
+Reason: Charts line up by themselves, people can open the link on phones.
