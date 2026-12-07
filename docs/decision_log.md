@@ -145,3 +145,8 @@ Reason: it is skipped when a check fails
 ## 8. Looker Studio dashboard
 63. Responsive styles\
 Reason: Charts line up by themselves, people can open the link on phones.
+64. RRP over time by Regions\
+Use drill-down for showing max RRP by months
+65. Total demand over time by regions\
+Use drill-down for showing max total demand by months
+
