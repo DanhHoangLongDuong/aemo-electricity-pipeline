@@ -149,4 +149,11 @@ Reason: Charts line up by themselves, people can open the link on phones.
 Use drill-down for showing max RRP by months
 65. Total demand over time by regions\
 Use drill-down for showing max total demand by months
+66. A region x hour grain
+Reason: For `Average RRP by hour` and `Average total demand by hour` tables
+67. AVG over all days
+68. The hour taken from the interval start\
+Reason: The interval ending at midnight belongs to the day before, and the interval ending at 01:00 belongs to the hour before.
+69. The hourly charts ignore the date control, with a note on the page saying so\
+Reason: A date range control filters charts by the date dimension of their data source. `mart_hourly_profile` has no date column, because the region x hour grain removed it. So the control has nothing to filter and the hourly charts always show all days
 
