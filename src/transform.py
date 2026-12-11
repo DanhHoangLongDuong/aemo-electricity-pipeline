@@ -17,11 +17,13 @@ client = bigquery.Client(project=PROJECT_ID)
 stg_price = Path(f"{SQL_FOLDER}/staging/stg_price.sql").read_text(encoding="utf-8")
 stg_region_sum = Path(f"{SQL_FOLDER}/staging/stg_region_sum.sql").read_text(encoding="utf-8")
 mart_daily_region = Path(f"{SQL_FOLDER}/marts/mart_daily_region.sql").read_text(encoding="utf-8")
+mart_hourly_profile = Path(f"{SQL_FOLDER}/marts/mart_hourly_profile.sql").read_text(encoding="utf-8")
 
 parts = {
     "stg_price": stg_price,
     "stg_region_sum": stg_region_sum,
-    "mart_daily_region": mart_daily_region
+    "mart_daily_region": mart_daily_region,
+    "mart_hourly_profile": mart_hourly_profile
 }
 
 total_time_start = time.perf_counter()

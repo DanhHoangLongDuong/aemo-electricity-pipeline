@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
   push:
     branches:
-      - data-quality
+      - looker_studio
 
 jobs:
   build:
